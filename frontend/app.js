@@ -15,6 +15,7 @@ const modeManualEl = document.getElementById('mode-manual');
 const manualPromptsWrapEl = document.getElementById('manual-prompts');
 const customPrompt1El = document.getElementById('customPrompt1');
 const customPrompt2El = document.getElementById('customPrompt2');
+const customPrompt1ImageEl = document.getElementById('customPrompt1Image');
 const essay1El = document.getElementById('essay1');
 const essay2El = document.getElementById('essay2');
 const result1El = document.getElementById('result1');
@@ -57,10 +58,12 @@ function escapeHtml(str) {
 }
 
 async function checkHealth() {
+  console.log("abc");
   promptErrorEl.textContent = '';
   try {
     const res = await fetch(`${apiBase}/api/health`);
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+
     promptErrorEl.style.color = '#22c55e';
     promptErrorEl.textContent = 'Kết nối OK.';
   } catch (e) {
@@ -76,12 +79,20 @@ async function generateTasks() {
     // Ở chế độ nhập thủ công, nút này sẽ chỉ đồng bộ textarea vào khung hiển thị
     const t1 = (customPrompt1El?.value || '').trim();
     const t2 = (customPrompt2El?.value || '').trim();
+    const imgFile = customPrompt1ImageEl?.files?.[0] || null;
+
     if (!t1 || !t2) {
       promptErrorEl.style.color = '#ef4444';
       promptErrorEl.textContent = 'Hãy nhập đủ đề Task 1 và Task 2.';
     }
     prompt1El.textContent = t1 || 'Chưa nhập đề Task 1.';
     prompt2El.textContent = t2 || 'Chưa nhập đề Task 2.';
+    const imgUrl = URL.createObjectURL(imgFile);
+    chartImageEl.src = imgUrl;
+    chartImageEl.style.display = 'block';
+    chartDataFallbackEl.style.display = 'none';
+    chartDataContainerEl.style.display = 'block';
+
     btnGenerate.disabled = false;
     return;
   }
@@ -133,6 +144,11 @@ async function submitBatch() {
   const task2_prompt = (prompt2El.textContent || '').trim();
   const task1_essay = (essay1El.value || '').trim();
   const task2_essay = (essay2El.value || '').trim();
+
+  if (modeManualEl?.checked && (!customPrompt1ImageEl?.files?.[0])) {
+    alert('Hãy chọn ảnh cho đề Task 1.');
+    return;
+  }
 
   if (!task1_prompt || task1_prompt.startsWith('Lỗi') || task1_prompt.startsWith('Không') || task1_prompt.startsWith('Chưa')) {
     alert('Task 1 chưa sẵn sàng. Hãy sinh đề trước.');

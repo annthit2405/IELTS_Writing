@@ -222,18 +222,54 @@ class GeminiClient:
         else:
             descriptors_header = (
                 "Evaluate IELTS Writing Task 2 using the public band descriptors.\n"
-                "Criteria names: Task Response, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy.\n\n"
+                "Criteria names: Task Response, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy.\n"
+                "=== Additional Scoring Guidance (Important) ===\n"
+                "To ensure accurate band assessment, apply strict scoring priority based on band levels:\n"
+                "Band 7:\n"
+                "- Prioritize strict evaluation of Task Response (TR) and Coherence & Cohesion (C&C).\n"
+                "- A “Band 7 TR” must address all parts of the prompt clearly, maintain a consistent position, and develop ideas logically.\n"
+                "- Any lack of focus, underdevelopment, overgeneralisation, or unclear progression should reduce TR/C&C to Band 6.\n"
+                "- LR and GRA should be flexible but may contain occasional errors.\n"
+                "Band 6:\n"
+                "- Prioritize strict evaluation of Coherence & Cohesion and Grammatical Range & Accuracy.\n"
+                "- TR only needs to address the main parts of the prompt, but limited development should NOT be upgraded to Band 7.\n"
+                "- C&C must have a generally clear progression; faulty or mechanical cohesion should reduce to Band 5.\n"
+                "- Grammar must show a mix of simple and complex forms; frequent errors lower to Band 5.\n"
+                "Band 5:\n"
+                "- Prioritize strict evaluation of TR and GRA.\n"
+                "- TR is Band 5 if the answer only partially addresses the prompt, lacks detail, includes irrelevant ideas, or displays weak development.\n"
+                "- Grammar errors that cause difficulty for the reader must trigger Band 5 or lower.\n"
+                "- C&C and LR may show severe limitations but should not override the primary role of TR/GRA in determining Band 5.\n"
+                "=== Tips to Distinguish Band 5 vs Band 6 vs Band 7 ===\n"
+                "Band 7 quick indicators:\n"
+                "- Fully addresses all parts of the question.\n"
+                "- Clear position throughout.\n"
+                "- Ideas are extended with logical reasoning.\n"
+                "- Clear progression; paragraphing effective.\n"
+                "- Frequent correct complex sentences; lexical flexibility.\n"
+                "Band 6 quick indicators:\n"
+                "- Addresses main parts but not fully balanced.\n"
+                "- Ideas relevant but insufficiently developed or repetitive.\n"
+                "- Progression is present but occasionally faulty or mechanical.\n"
+                "- Mix of simple and complex sentences with frequent errors.\n"
+                "- Vocabulary adequate but lacking precision or flexibility.\n"
+                "Band 5 quick indicators:\n"
+                "- Incomplete response to the prompt; missing parts of the task.\n"
+                "- Ideas are unclear, underdeveloped, or sometimes irrelevant.\n"
+                "- Paragraphing weak or absent; cohesion often faulty.\n"
+                "- Simple vocabulary repeated; limited range.\n"
+                "- Grammar errors frequent and may cause difficulty.\n"
                 "Band descriptors summary (public version):\n"
-                "9: fully addresses all parts; fully developed position with relevant, fully extended and well supported ideas; cohesion attracts no attention; skilful paragraphing; wide vocabulary with natural, sophisticated control (rare slips); wide range of structures with full flexibility and accuracy (rare slips).\n"
-                "8: sufficiently addresses all parts; well-developed response with relevant, extended and supported ideas; logical sequencing; manages cohesion well; sufficient/appropriate paragraphing; wide vocabulary fluently and flexibly to convey precise meanings; skilful uncommon items (occasional inaccuracies); rare spelling/formation errors; wide range of structures; majority error-free; very occasional errors.\n"
-                "7: addresses all parts; clear position throughout; presents, extends and supports main ideas (may over-generalise or supporting ideas lack focus); logical organisation with clear progression; range of cohesive devices (some under/over-use); clear central topic within each paragraph; sufficient vocabulary allowing some flexibility and precision; less common items with some awareness of style/collocation; occasional lexical errors; variety of complex structures; frequent error-free sentences; good control with a few errors.\n"
-                "6: addresses all parts (some parts more fully covered); relevant position though conclusions may be unclear/repetitive; relevant main ideas but some inadequately developed/unclear; coherent arrangement with clear overall progression; cohesive devices used but cohesion may be faulty/mechanical; referencing not always clear/appropriate; paragraphing used but not always logical; adequate vocabulary with attempts at less common items (some inaccuracy); some spelling/formation errors not impeding communication; mix of simple/complex forms; some grammar/punctuation errors rarely reducing communication.\n"
-                "5: addresses the task only partially (format may be inappropriate); expresses a position but development not always clear and no conclusions; some main ideas limited and insufficiently developed with possible irrelevant detail; some organisation but lack of overall progression; inadequate/inaccurate/over-use of cohesive devices; repetitive due to lack of referencing/substitution; may not write in paragraphs or paragraphing inadequate; limited vocabulary (minimally adequate) with noticeable errors causing some difficulty; limited range of structures; attempts complex forms but less accurate than simple; frequent grammatical/punctuation errors causing some difficulty.\n"
-                "4: minimal or tangential response (format may be inappropriate); unclear position; some main ideas difficult to identify, repetitive/irrelevant/unsupported; ideas not arranged coherently with no clear progression; some basic cohesive devices (inaccurate/repetitive); no/poor paragraphing; only basic vocabulary (repetitive/inappropriate) with limited control of formation/spelling (errors may cause strain); very limited range of structures with only rare subordination; some accurate structures but errors predominate; punctuation often faulty.\n"
-                "3: does not adequately address any part; no clear position; few ideas largely undeveloped/irrelevant; ideas not organised logically; very limited cohesive devices not indicating logical relations; very limited words/expressions with very limited control (errors may severely distort); attempts sentence forms but errors predominate and distort meaning.\n"
-                "2: barely responds; no position; may attempt 1-2 ideas with no development; very little control of organisational features; extremely limited vocabulary with essentially no control of formation/spelling; cannot use sentence forms except memorised phrases.\n"
-                "1: completely unrelated; fails to communicate any message; only isolated words; cannot use sentence forms at all.\n"
-                "0: does not attend/attempt or totally memorised response."
+                "9: Task Response: The prompt is appropriately addressed and explored in depth. A clear and fully developed position is presented which directly answers the question/s. Ideas are relevant, fully extended and well supported. Any lapses in content or support are extremely rare. Coherence & Cohesion: The message can be followed effortlessly. Cohesion is used in such a way that it very rarely attracts attention. Any lapses in coherence or cohesion are minimal. Paragraphing is skilfully managed. Lexical Resource: Full flexibility and precise use are widely evident. A wide range of vocabulary is used accurately and appropriately with very natural and sophisticated control of lexical features. Minor errors in spelling and word formation are extremely rare and have minimal impact on communication. Grammatical Range & Accuracy: A wide range of structures is used with full flexibility and control. Punctuation and grammar are used appropriately throughout. Minor errors are extremely rare and have minimal impact on communication.\n"
+                "8: Task Response: The prompt is appropriately and sufficiently addressed. A clear and well-developed position is presented in response to the question/s. Ideas are relevant, well extended and supported. There may be occasional omissions or lapses in content. Coherence & Cohesion: The message can be followed with ease. Information and ideas are logically sequenced, and cohesion is well managed. Occasional lapses in coherence and cohesion may occur. Paragraphing is used sufficiently and appropriately. Lexical Resource: A wide resource is fluently and flexibly used to convey precise meanings. There is skilful use of uncommon and/or idiomatic items when appropriate, despite occasional inaccuracies in word choice and collocation. Occasional errors in spelling and/or word formation may occur, but have minimal impact on communication. Grammatical Range & Accuracy: A wide range of structures is flexibly and accurately used. The majority of sentences are error-free, and punctuation is well managed. Occasional, non-systematic errors and inappropriacies occur, but have minimal impact on communication.\n"
+                "7: Task Response: The main parts of the prompt are appropriately addressed. A clear and developed position is presented. Main ideas are extended and supported but there may be a tendency to over-generalise or there may be a lack of focus and precision in supporting ideas/material. Coherence & Cohesion: Information and ideas are logically organised, and there is a clear progression throughout the response. (A few lapses may occur, but these are minor.) A range of cohesive devices including reference and substitution is used flexibly but with some inaccuracies or some over/under use. Paragraphing is generally used effectively to support overall coherence, and the sequencing of ideas within a paragraph is generally logical. Lexical Resource: The resource is sufficient to allow some flexibility and precision. There is some ability to use less common and/or idiomatic items. An awareness of style and collocation is evident, though inappropriacies occur. There are only a few errors in spelling and/or word formation and they do not detract from overall clarity. Grammatical Range & Accuracy: A variety of complex structures is used with some flexibility and accuracy. Grammar and punctuation are generally well controlled, and error-free sentences are frequent. A few errors in grammar may persist, but these do not impede communication.\n"
+                "6: Task Response: The main parts of the prompt are addressed (though some may be more fully covered than others). An appropriate format is used. A position is presented that is directly relevant to the prompt, although the conclusions drawn may be unclear, unjustified or repetitive. Main ideas are relevant, but some may be insufficiently developed or may lack clarity, while some supporting arguments and evidence may be less relevant or inadequate. Coherence & Cohesion: Information and ideas are generally arranged coherently and there is a clear overall progression. Cohesive devices are used to some good effect but cohesion within and/or between sentences may be faulty or mechanical due to misuse, overuse or omission. The use of reference and substitution may lack flexibility or clarity and result in some repetition or error. Paragraphing may not always be logical and/or the central topic may not always be clear. Lexical Resource: The resource is generally adequate and appropriate for the task. The meaning is generally clear in spite of a rather restricted range or a lack of precision in word choice. If the writer is a risk-taker, there will be a wider range of vocabulary used but higher degrees of inaccuracy or inappropriacy. There are some errors in spelling and/or word formation, but these do not impede communication. Grammatical Range & Accuracy: A mix of simple and complex sentence forms is used but flexibility is limited. Examples of more complex structures are not marked by the same level of accuracy as in simple structures. Errors in grammar and punctuation occur, but rarely impede communication.\n"
+                "5: Task Response: The main parts of the prompt are incompletely addressed. The format may be inappropriate in places. The writer expresses a position, but the development is not always clear. Some main ideas are put forward, but they are limited and are not sufficiently developed and/or there may be irrelevant detail. There may be some repetition. Coherence & Cohesion: Organisation is evident but is not wholly logical and there may be a lack of overall progression. Nevertheless, there is a sense of underlying coherence to the response. The relationship of ideas can be followed but the sentences are not fluently linked to each other. There may be limited/overuse of cohesive devices with some inaccuracy. The writing may be repetitive due to inadequate and/or inaccurate use of reference and substitution. Paragraphing may be inadequate or missing. Lexical Resource: The resource is limited but minimally adequate for the task. Simple vocabulary may be used accurately but the range does not permit much variation in expression. There may be frequent lapses in the appropriacy of word choice and a lack of flexibility is apparent in frequent simplifications and/or repetitions. Errors in spelling and/or word formation may be noticeable and may cause some difficulty for the reader. Grammatical Range & Accuracy: The range of structures is limited and rather repetitive. Although complex sentences are attempted, they tend to be faulty, and the greatest accuracy is achieved on simple sentences. Grammatical errors may be frequent and cause some difficulty for the reader. Punctuation may be faulty.\n"
+                "4: Task Response: The prompt is tackled in a minimal way, or the answer is tangential, possibly due to some misunderstanding of the prompt. The format may be inappropriate. A position is discernible, but the reader has to read carefully to find it. Main ideas are difficult to identify and such ideas that are identifiable may lack relevance, clarity and/or support. Large parts of the response may be repetitive. Coherence & Cohesion: Information and ideas are evident but not arranged coherently and there is no clear progression within the response. Relationships between ideas can be unclear and/or inadequately marked. There is some use of basic cohesive devices, which may be inaccurate or repetitive. There is inaccurate use or a lack of substitution or referencing. There may be no paragraphing and/or no clear main topic within paragraphs. Lexical Resource: The resource is limited and inadequate for or unrelated to the task. Vocabulary is basic and may be used repetitively. There may be inappropriate use of lexical chunks (e.g. memorised phrases, formulaic language and/or language from the input material). Inappropriate word choice and/or errors in word formation and/or in spelling may impede meaning. Grammatical Range & Accuracy: A very limited range of structures is used. Subordinate clauses are rare and simple sentences predominate. Some structures are produced accurately but grammatical errors are frequent and may impede meaning. Punctuation is often faulty or inadequate.\n"
+                "3: Task Response: No part of the prompt is adequately addressed, or the prompt has been misunderstood. No relevant position can be identified, and/or there is little direct response to the question/s. There are few ideas, and these may be irrelevant or insufficiently developed. Coherence & Cohesion: There is no apparent logical organisation; ideas are discernible but difficult to relate to each other. There is minimal use of sequencers or cohesive devices, and those used do not necessarily indicate a logical relationship. Difficulty in identifying referencing; any attempts at paragraphing are unhelpful. Lexical Resource: The resource is inadequate (possibly due to significant underlength), with possible over-dependence on input material or memorised language. Control of word choice and/or spelling is very limited and errors predominate, severely impeding meaning. Grammatical Range & Accuracy: Sentence forms are attempted, but errors in grammar and punctuation predominate (except in memorised phrases or copied input), preventing most meaning from coming through. Length may be insufficient to provide evidence of control of sentence forms. \n"
+                "2: Task Response: The content is barely related to the prompt. No position can be identified. There may be glimpses of one or two ideas without development; little relevant message or the entire response may be off-topic. Coherence & Cohesion: There is little evidence of control of organisational features. Lexical Resource: The resource is extremely limited with few recognisable strings apart from memorised phrases; no apparent control of word formation and/or spelling. Grammatical Range & Accuracy: There is little or no evidence of sentence forms (except in memorised phrases).\n"
+                "1: Task Response: Responses of 20 words or fewer are rated at Band 1; the content is wholly unrelated to the prompt; any copied rubric must be discounted. Coherence & Cohesion: Responses of 20 words or fewer are rated at Band 1; the writing fails to communicate any message and appears to be by a virtual non-writer. Lexical Resource: Responses of 20 words or fewer are rated at Band 1; no resource is apparent, except for a few isolated words. Grammatical Range & Accuracy: Responses of 20 words or fewer are rated at Band 1; no rateable language is evident.\n"
+                "0: Should only be used where a candidate did not attend or attempt the question in any way, used a language other than English throughout, or where there is proof that a candidate’s answer has been totally memorised.\n"                      
             )
 
         # Chính sách chấm nghiêm khắc hơn
@@ -243,9 +279,16 @@ class GeminiClient:
             "- When uncertain between two adjacent bands, choose the LOWER band.\n"
             "- Provide 1-2 concrete evidence snippets in each criterion comment (what exactly is good/bad).\n"
             "- Overall band MUST be the arithmetic mean of the four criteria bands, rounded DOWN to the nearest 0.5.\n"
-            "- If word count is below the minimum, apply penalties:\n"
-            "  * Task 1 (<150 words): cap Task Achievement at 5.0 and overall at 5.5.\n"
-            "  * Task 2 (<250 words): cap Task Response at 5.0 and overall at 5.5.\n"
+            "WORD COUNT PENALTY RULE (IELTS official):\n"
+            "If the essay does not meet the minimum required word count\n"
+            "(less than 150 words for Writing Task 1 or less than 250 words for Writing Task 2),\n"
+            "then apply the official IELTS penalty:\n"
+            "- The main content criterion (Task Achievement for Task 1,\n"
+            "Task Response for Task 2) must be capped at a maximum of Band 5.0.\n"
+            "It may be lower than 5.0 if the ideas are weak, unclear, or insufficiently developed, but it cannot exceed Band 5.0.\n"
+            "- The other criteria (Coherence and Cohesion, Lexical Resource,\n"
+            "Grammatical Range and Accuracy) must be scored normally with no artificial caps.\n"
+            "- The Overall Band Score should be calculated normally based on the four criteria after applying the content-criterion cap.\n"
         )
 
         # Hướng dẫn chi tiết theo từng tiêu chí (khác biệt giữa Task 1 và Task 2 ở tiêu chí đầu)
@@ -291,7 +334,7 @@ class GeminiClient:
             "1) Score each criterion independently using the criterion-specific guidance above.\n"
             "2) Use ONLY 0.5 increments; if uncertain, choose the LOWER band.\n"
             "3) Compute overall as the arithmetic mean of the four criterion bands, rounded DOWN to the nearest 0.5.\n"
-            "4) Apply word-count penalties and caps as specified.\n"
+            "4) MUST apply word-count penalties and caps as specified.\n"
         )
 
         grading_instructions = (
@@ -384,12 +427,19 @@ class GeminiClient:
             c.band = rounded
             rounded_bands.append(rounded)
 
+        # if word_count < min_words and criteria_items:
+        #     # Cap tiêu chí chính tối đa 5.0 nếu thiếu từ
+        #     for c in criteria_items:
+        #         if c.name == cap_criterion:
+        #             c.band = min(c.band, 5.0)
+        #     capped_overall = 5.5
+
         if word_count < min_words and criteria_items:
-            # Cap tiêu chí chính tối đa 5.0 nếu thiếu từ
             for c in criteria_items:
                 if c.name == cap_criterion:
-                    c.band = min(c.band, 5.0)
-            capped_overall = 5.5
+                    c.band = min(c.band, 4.5)  
+            # Overall bắt buộc không vượt quá 4.0
+            capped_overall = 4.5
 
         # Tính overall = trung bình, làm tròn xuống 0.5
         if criteria_items:
