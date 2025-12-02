@@ -1,4 +1,5 @@
-const DEFAULT_API_BASE = 'http://127.0.0.1:8001';
+// const DEFAULT_API_BASE = 'http://127.0.0.1:8001';
+const DEFAULT_API_BASE = 'https://ielts-writing-zvav.onrender.com',
 const apiBase = (typeof window !== 'undefined' && window.API_BASE)
   ? window.API_BASE
   : DEFAULT_API_BASE;
